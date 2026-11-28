@@ -1,0 +1,31 @@
+{
+ "witness": "v0.6",
+ "total": 84,
+ "killed": 84,
+ "clean": true,
+ "files": {
+  "src/chamber.mjs": {
+   "total": 20,
+   "killed": 20,
+   "ignored": 0,
+   "clean": true
+  },
+  "src/claims.mjs": {
+   "total": 53,
+   "killed": 53,
+   "ignored": 0,
+   "clean": true
+  },
+  "genome/cell.mjs": {
+   "total": 11,
+   "killed": 11,
+   "ignored": 0,
+   "clean": true
+  }
+ },
+ "nothingToMutate": {
+  "genome/io.mjs, judge.mjs, lane.mjs, health.mjs, tombstone.mjs": "the estate genome's hook template, byte for byte; gated in estate-genome",
+  "vendor/house/**": "the house kit and its ship gate, byte for byte; gated in house-standard",
+  "vendor/constitution/law.mjs": "the Constitution of the Ministry of Minds, byte for byte (its hash is held by test/chamber.test.mjs); gated in ministry-constitution"
+ }
+}

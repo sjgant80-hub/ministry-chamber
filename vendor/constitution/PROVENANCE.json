@@ -1,0 +1,16 @@
+{
+ "from": "https://github.com/sjgant80-hub/ministry-constitution",
+ "commit": "0986c95",
+ "law": "version 1",
+ "files": {
+  "law.mjs": {
+   "source": "src/law.mjs",
+   "sha256": "bdce48701974f308f29bc63af2069195b278e0817624a876dc3f7810ab5c2f55"
+  },
+  "CONSTITUTION.md": {
+   "source": "CONSTITUTION.md",
+   "sha256": "ad635023657421f4fb745d513eec83a64c790b7fbae53d489cb94e17059e5ae0"
+  }
+ },
+ "note": "The Constitution of the Ministry of Minds, byte for byte. The Chamber reads every answer by the law's own rule and changes nothing in it. Gated in ministry-constitution."
+}

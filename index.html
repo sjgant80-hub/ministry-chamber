@@ -1,0 +1,836 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Chamber</title>
+<meta name="description" content="Several AI models answer the same question apart. An answer is kept only when two that were built apart both give it. Five tests, written down before any model was asked.">
+<meta name="theme-color" content="#02070c">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>
+/* house.css — the AI Native house standard: one token sheet, one kit. Every page is built from these and nothing else.
+   HERO · RECEIPTS · THE STACK · THE GLASS · HONEST EXPANDER. The law of the page: the loudest true number leads, every
+   caveat waits behind a click, and no section is prose. Fonts are the house's three faces, served from the page. */
+@font-face{font-family:'Fraunces';src:url('vendor/fonts/fraunces/files/fraunces-latin-full-italic.woff2') format('woff2');font-weight:100 900;font-style:italic;font-display:swap}
+@font-face{font-family:'Fraunces';src:url('vendor/fonts/fraunces/files/fraunces-latin-full-normal.woff2') format('woff2');font-weight:100 900;font-style:normal;font-display:swap}
+@font-face{font-family:'Hanken Grotesk';src:url('vendor/fonts/hanken-grotesk/files/hanken-grotesk-latin-wght-normal.woff2') format('woff2');font-weight:100 900;font-display:swap}
+@font-face{font-family:'JetBrains Mono';src:url('vendor/fonts/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2') format('woff2');font-weight:100 800;font-display:swap}
+:root{color-scheme:dark;--bg:#02070c;--bg2:#060e18;--panel:#081320;--ink:#e9f2f6;--soft:#aebecb;--muted:#6f8698;--cyan:#49e8c8;--cyan-dim:#1f6a60;--gold:#ffcf6a;--red:#ff6b6b;--line:rgba(255,255,255,.09);--line2:rgba(255,255,255,.055);--display:'Fraunces',Georgia,serif;--sans:'Hanken Grotesk',system-ui,-apple-system,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;--gut:max(20px,env(safe-area-inset-left,0px));--gutr:max(20px,env(safe-area-inset-right,0px))}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body{line-height:1.5;font-size:16px}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1080px;margin:0 auto;padding-left:var(--gut);padding-right:var(--gutr)}
+.mono{font-family:var(--mono)}
+em{font-style:italic;font-family:var(--display);font-weight:600}
+code{font:500 .88em var(--mono);color:var(--cyan);overflow-wrap:anywhere}
+.pass{color:var(--cyan)}.fail{color:var(--red)}.pend{color:var(--gold)}.dim{color:var(--muted)}
+
+/* HERO: the crystal behind the headline */
+.hero{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:center;overflow:hidden;background:radial-gradient(120% 90% at 70% 18%,#0a1826 0%,var(--bg) 58%)}
+#crystal{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:0}
+.hero-shade{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(2,7,12,.78) 0%,rgba(2,7,12,.34) 46%,rgba(2,7,12,0) 70%),radial-gradient(130% 110% at 50% 42%,transparent 50%,rgba(2,6,12,.7) 100%)}
+.hero .wrap{position:relative;z-index:2;width:100%;padding-block:12vh;pointer-events:none}
+.hero .wrap>*{pointer-events:auto}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.34em;text-transform:uppercase;color:var(--muted);margin:0}
+h1{font-family:var(--display);font-weight:400;font-size:clamp(44px,9vw,104px);line-height:.98;letter-spacing:-.02em;margin:18px 0 0;text-wrap:balance;max-width:14ch}
+h1 em{color:var(--cyan)}
+.sub{font-size:clamp(16px,2.3vw,21px);color:var(--soft);max-width:46ch;margin:26px 0 0;line-height:1.55}
+.cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:38px}
+.btn{display:inline-flex;align-items:center;gap:9px;font-family:var(--mono);font-size:13.5px;letter-spacing:.02em;padding:13px 20px;min-height:46px;border-radius:999px;text-decoration:none;transition:.18s ease;white-space:nowrap;cursor:pointer;border:1px solid transparent;background:none;color:var(--ink)}
+.btn.primary{background:var(--cyan);color:#021310;font-weight:700}
+.btn.primary:hover{transform:translateY(-2px);box-shadow:0 10px 30px -12px var(--cyan)}
+.btn.ghost{border-color:var(--line)}
+.btn.ghost:hover{border-color:var(--cyan);color:var(--cyan)}
+.btn:disabled{opacity:.5;cursor:default;transform:none}
+.facet{position:absolute;z-index:3;left:var(--gut);bottom:22px;font:500 12px/1.5 var(--mono);color:var(--soft);max-width:min(560px,calc(100vw - 40px));min-height:18px;pointer-events:none}
+.facet b{color:var(--ink);font-weight:500}
+
+/* SECTIONS */
+section{position:relative;z-index:2}
+.pad{padding-block:clamp(72px,11vh,140px)}
+.alt{background:linear-gradient(180deg,var(--bg),#040b14);border-top:1px solid var(--line2)}
+.deep{background:var(--bg2);border-top:1px solid var(--line2);border-bottom:1px solid var(--line2)}
+.kline{font-family:var(--mono);font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--cyan);margin:0 0 20px}
+.claim{font-family:var(--display);font-weight:400;font-size:clamp(30px,5.2vw,58px);line-height:1.05;letter-spacing:-.015em;text-wrap:balance;max-width:20ch;margin:0}
+.claim b{font-weight:600}
+.claim em{color:var(--cyan)}
+.lede{color:var(--soft);font-size:clamp(15px,1.9vw,18px);line-height:1.6;max-width:52ch;margin:26px 0 0}
+.lede b{color:var(--ink);font-weight:600}
+
+/* RECEIPTS: the number is the hero */
+/* a receipt's number is sized by its own column (cqi), so a long before→after never pushes a receipt off the page:
+   by default a number of up to 11 characters fits; a row of short numbers (7 or fewer) may be marked .loud */
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:64px;border-top:1px solid var(--line);padding-top:48px}
+.stats.loud{--fit:21cqi}
+.stat{min-width:0;container-type:inline-size}
+.stat .n{font-family:var(--mono);font-weight:700;font-size:clamp(30px,4.2vw,56px);font-size:clamp(30px,var(--fit,14.2cqi),76px);line-height:1;letter-spacing:-.02em;white-space:nowrap}
+.stat .n .was{color:var(--muted)}.stat .n .arrow{color:var(--cyan-dim);padding:0 .12em}.stat .n .now{color:var(--cyan)}.stat .n .bad{color:var(--red)}.stat .n .wait{color:var(--gold)}
+.stat .lab{color:var(--soft);font-size:14px;margin-top:16px;line-height:1.5;max-width:28ch}
+.stat .lab b{color:var(--ink);font-weight:600}
+.src{display:inline-block;font:500 11px/1 var(--mono);letter-spacing:.06em;color:var(--muted);text-decoration:none;margin-top:10px;border-bottom:1px dotted var(--muted);padding-bottom:2px}
+.src:hover{color:var(--cyan);border-color:var(--cyan)}
+.wins{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:42px}
+.win{border:1px solid var(--line2);border-radius:16px;padding:26px 22px;background:var(--panel)}
+.win .wn{font-family:var(--mono);font-weight:700;font-size:clamp(26px,3.6vw,42px);color:var(--cyan);letter-spacing:-.02em;line-height:1;white-space:nowrap}
+.win .wn .of{color:var(--muted)}
+.win .wl{color:var(--soft);font-size:13px;margin-top:12px;line-height:1.5}
+
+/* CARDS */
+.acts{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:44px}
+.acts.two{grid-template-columns:repeat(2,1fr)}
+.act{position:relative;display:flex;flex-direction:column;background:linear-gradient(180deg,var(--panel),#050c15);border:1px solid var(--line2);border-radius:18px;padding:28px 24px 24px;text-decoration:none;transition:.2s ease;overflow:hidden}
+a.act:hover,.act.lift:hover{border-color:var(--cyan);transform:translateY(-4px);box-shadow:0 24px 60px -34px #000}
+.act::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .25s;background:radial-gradient(420px circle at var(--mx,50%) var(--my,0%),rgba(73,232,200,.10),transparent 60%)}
+.act:hover::before{opacity:1}
+.act .num{font-family:var(--mono);font-size:12px;letter-spacing:.22em;color:var(--muted)}
+.act h3{font-family:var(--display);font-weight:500;font-size:26px;letter-spacing:-.01em;margin:14px 0 0}
+.act p{color:var(--soft);font-size:14.5px;line-height:1.55;margin:10px 0 0;flex:1}
+.act .go{font-family:var(--mono);font-size:12.5px;color:var(--cyan);margin-top:18px;display:inline-flex;gap:7px;align-items:center}
+
+/* THE STACK: one line per layer */
+.stack{margin-top:44px;border:1px solid var(--line2);border-radius:18px;overflow:hidden;background:#040b13}
+.srow{display:grid;grid-template-columns:64px minmax(0,1fr);align-items:center;border-top:1px solid var(--line2);padding:16px 22px;transition:.16s}
+.srow:first-child{border-top:none}
+.srow:hover{background:#08141f}
+.srow .d{font-family:var(--mono);font-size:12px;color:var(--cyan);letter-spacing:.12em}
+.srow .nm{display:flex;gap:6px 14px;align-items:baseline;flex-wrap:wrap;min-width:0}
+.srow .nm b{font-family:var(--display);font-weight:500;font-size:19px}
+.srow .nm span{color:var(--soft);font-size:14px;min-width:0;overflow-wrap:anywhere}
+.srow.red .d{color:var(--red)}.srow.gold .d{color:var(--gold)}
+.tag{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:3px 10px;white-space:nowrap}
+.tag.off{color:var(--muted);border:1px solid var(--line)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.spark{display:block;width:100%;max-width:520px;height:64px;margin:12px 0 0}
+.tag.cy{color:var(--cyan);border:1px solid rgba(73,232,200,.32)}
+.tag.gd{color:var(--gold);border:1px solid rgba(255,207,106,.34);animation:breathe 2.4s ease-in-out infinite}
+.tag.rd{color:var(--red);border:1px solid rgba(255,107,107,.4)}
+@keyframes breathe{50%{opacity:.55}}
+
+/* THE GLASS: it runs here, on the visitor's own device */
+.glass{margin-top:44px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(180deg,#07121d,#040b13);padding:26px 24px;box-shadow:0 30px 80px -50px #000,inset 0 1px 0 rgba(255,255,255,.04)}
+.glass h3{font-family:var(--display);font-weight:500;font-size:24px;margin:0 0 6px}
+.glass .hint{color:var(--soft);font-size:14px;margin:0 0 16px;max-width:60ch}
+.glass .out{font:500 13px/1.6 var(--mono);color:var(--soft);margin:14px 0 0;min-height:22px}
+.glass textarea,.glass input,.glass select{font:500 13px/1.5 var(--mono);color:var(--ink);background:rgba(2,7,12,.75);border:1px solid var(--line);border-radius:10px;padding:10px 12px;max-width:100%;min-height:42px}
+.glass textarea{width:100%;min-height:128px}
+.glass label{font:500 11px/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);display:inline-flex;flex-direction:column;gap:5px}
+.row{display:flex;gap:12px;align-items:flex-end;flex-wrap:wrap}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.box{border:1px solid var(--line2);border-radius:14px;padding:14px 16px;background:rgba(2,7,12,.5);min-width:0}
+.box h4{font:500 11px/1.3 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
+pre{font:500 12.5px/1.55 var(--mono);color:var(--ink);margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.wall svg{width:100%;height:auto;display:block}
+.wall rect{cursor:pointer;transition:opacity .15s}
+.wall rect:hover{opacity:.7}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;margin:12px 0 0;font:500 11.5px/1.4 var(--mono);color:var(--muted)}
+.key i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+
+/* PROOF + THE HONEST EXPANDER */
+.proof{text-align:center}
+.proof .hl{font-family:var(--display);font-style:italic;font-weight:500;font-size:clamp(38px,8vw,88px);line-height:1;letter-spacing:-.02em;margin:0}
+.proof .hl .a{color:var(--muted)}.proof .hl .b{color:var(--cyan)}
+.proof .sub2{color:var(--soft);margin:24px auto 0;max-width:42ch;font-size:16px}
+.links{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:36px}
+.plink{font-family:var(--mono);font-size:13px;text-decoration:none;color:var(--ink);border:1px solid var(--line);padding:11px 18px;border-radius:999px;transition:.18s;min-height:44px;display:inline-flex;align-items:center}
+.plink:hover{border-color:var(--cyan);color:var(--cyan)}
+details.honest{max-width:680px;margin:22px auto 0;border:1px solid var(--line2);border-radius:14px;background:#040b13;text-align:left}
+details.honest:first-of-type{margin-top:52px}
+details.honest summary{font-family:var(--mono);font-size:12.5px;letter-spacing:.04em;color:var(--muted);padding:16px 20px;cursor:pointer;list-style:none;min-height:48px}
+details.honest summary::-webkit-details-marker{display:none}
+details.honest summary::before{content:"+ ";color:var(--cyan)}
+details.honest[open] summary::before{content:"– "}
+details.honest .in{padding:0 20px 20px;color:var(--soft);font-size:14px;line-height:1.6}
+details.honest .in p{margin:0 0 10px}
+details.honest .in b{color:var(--ink)}
+details.honest .in a{color:var(--cyan)}
+
+footer{border-top:1px solid var(--line2);padding-block:46px;position:relative;z-index:2}
+.frow{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+.brand{font-family:var(--display);font-size:22px}
+.taglist{font-family:var(--mono);font-size:12px;color:var(--muted);line-height:1.9;letter-spacing:.02em}
+.taglist span{color:var(--cyan)}
+.fnote{font-family:var(--mono);font-size:11.5px;color:var(--muted);margin-top:14px;letter-spacing:.02em;line-height:1.8}
+.fnote a{color:var(--soft)}
+
+/* MOTION */
+.js .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+.js .reveal.in{opacity:1;transform:none}
+@media(max-width:860px){.acts{grid-template-columns:repeat(2,1fr)}.wins{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:760px){.stats{grid-template-columns:1fr;gap:40px}.two{grid-template-columns:1fr}.hero-shade{background:linear-gradient(180deg,rgba(2,7,12,.2) 0%,rgba(2,7,12,.82) 62%)}.hero{align-items:flex-end}.hero .wrap{padding-block:9vh}}
+@media(max-width:680px){.acts,.acts.two{grid-template-columns:1fr}.srow{grid-template-columns:48px minmax(0,1fr);padding:14px 16px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js .reveal{opacity:1;transform:none;transition:none}.tag.gd{animation:none}.btn,.act{transition:none}}
+</style>
+</head>
+<body>
+<header class="hero" id="top">
+  <canvas id="crystal" role="img" aria-label="A crystal of 32 faces. Each lit face is one of this build's tests: cyan when it passed, red when it failed, gold while it is still being sealed."></canvas>
+  <div class="hero-shade"></div>
+  <div class="wrap">
+    <p class="eyebrow">AI Native Solutions · The Ministry of Minds · The Chamber</p>
+    <h1>Ask many minds. Keep only what <em>two houses</em> agree on.</h1>
+    <p class="sub">That is the rule. It is not proved yet. The five tests were written down before any AI model was asked a question. You can try the rule below.</p>
+    <div class="cta"><a class="btn primary" href="#glass">Try the chamber →</a><a class="btn ghost" href="#claims">See the five tests</a></div>
+  </div>
+  <p class="facet" id="facet" aria-live="polite">Sealing now · the gold faces are its five tests</p>
+</header>
+
+<section class="pad" id="plain">
+  <div class="wrap">
+    <p class="kline reveal">In plain words</p>
+    <h2 class="claim reveal">One AI can be sure and wrong. <b>Two that never met are harder to fool.</b></h2>
+    <div class="acts">
+      <div class="act reveal"><div class="n">WHAT IT IS</div><p>A way to ask several AI models the same question. Each one answers alone. None sees what the others say. An answer is kept only when two models that were built apart both give it.</p></div>
+      <div class="act reveal"><div class="n">WHAT IS PROVED</div><p>Nothing yet. The rule is built and tested. The five tests on real AI models have not been run. A test that fails will stay here, in red.</p></div>
+      <div class="act reveal"><div class="n">START HERE</div><p>Try the chamber below. Type what each witness says, and see what is kept and what is let go. Then read the five tests.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="pad alt" id="result">
+  <div class="wrap">
+    <p class="kline reveal">The result</p>
+    <h2 class="claim reveal">What was measured. <b>Every number worked out again here.</b></h2>
+    <div class="stats" id="receipts"><div class="stat reveal"><div class="n"><span class="wait">—</span></div><div class="lab">The first sitting. No AI model has been asked yet. <span class="tag gd">sealing now</span></div></div></div>
+  </div>
+</section>
+
+<section class="pad" id="claims">
+  <div class="wrap">
+    <p class="kline reveal">The five tests, written down first</p>
+    <h2 class="claim reveal">The pass marks were fixed <b>before any AI was asked.</b></h2>
+    <div class="stack reveal" id="claimStack"><div class="srow gold"><div class="d">H1</div><div class="nm"><b>Agreement earns trust</b><span>the sitting has not been made</span><span class="tag gd">sealing now</span></div></div><div class="srow gold"><div class="d">H2</div><div class="nm"><b>The flag marks the doubt</b><span>the sitting has not been made</span><span class="tag gd">sealing now</span></div></div><div class="srow gold"><div class="d">H3</div><div class="nm"><b>Fewer wrong answers given</b><span>the sitting has not been made</span><span class="tag gd">sealing now</span></div></div><div class="srow gold"><div class="d">H4</div><div class="nm"><b>It reaches what one mind cannot</b><span>the sitting has not been made</span><span class="tag gd">sealing now</span></div></div><div class="srow gold"><div class="d">H5</div><div class="nm"><b>Kin count once</b><span>the sitting has not been made</span><span class="tag gd">sealing now</span></div></div></div>
+    <details class="honest reveal"><summary>Each test and its pass mark, word for word</summary><div class="in" id="bars"><p><b>H1 · Agreement earns trust.</b> Answers that two houses gave apart are right at least 5 points more often than the answers of the best single mind.</p><p><b>H2 · The flag marks the doubt.</b> The best single mind is right at least 20 points less often on the questions the chamber did not bond than on the ones it bonded.</p><p><b>H3 · Fewer wrong answers given.</b> The chamber gives fewer than half as many wrong answers as the best single mind.</p><p><b>H4 · It reaches what one mind cannot.</b> With the best single mind as the fallback when nothing bonds, the bench is right on at least 1 point more of all questions than that mind alone.</p><p><b>H5 · Kin count once.</b> Answers agreed only by minds of one house are right at least 10 points less often than answers two houses agreed on.</p><p>Written down in <a href="CLAIMS.md">CLAIMS.md</a> before any AI model was asked.</p></div></details>
+  </div>
+</section>
+
+<section class="pad alt" id="how">
+  <div class="wrap">
+    <p class="kline reveal">How it works</p>
+    <h2 class="claim reveal">Answer apart. <b>Count houses, not heads.</b></h2>
+    <div class="stack reveal">
+      <div class="srow"><div class="d">01</div><div class="nm"><b>Ask each one alone</b><span>Each AI model gets the question by itself. It cannot see what the others say, so it cannot copy them.</span></div></div>
+      <div class="srow"><div class="d">02</div><div class="nm"><b>Read every answer the same way</b><span>One fixed rule reads each answer. It is the same rule the Ministry's law uses.</span></div></div>
+      <div class="srow"><div class="d">03</div><div class="nm"><b>Count houses, not heads</b><span>Models made from the same build are one house. Three copies of one model saying the same thing is one voice, not three.</span></div></div>
+      <div class="srow"><div class="d">04</div><div class="nm"><b>Keep what two houses give</b><span>An answer is kept only when more houses give it than any other answer, and at least two do.</span></div></div>
+      <div class="srow"><div class="d">05</div><div class="nm"><b>Flag the rest</b><span>If they differ, the question is flagged: this is where the truth is unsure. If only one house answers, its answer is let go, however sure it sounds.</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="pad proof" id="glass">
+  <div class="wrap">
+    <h2 class="hl reveal"><span class="a">Don't trust us.</span><br><span class="b">Hear them yourself.</span></h2>
+    <p class="sub2 reveal">The same rule runs here, in your browser. Nothing you type leaves this page.</p>
+    <div class="glass reveal" style="text-align:left"><h3>Try the chamber</h3><p class="hint">Four witnesses from three houses. Minds 1 and 2 are copies of one build, so they are one house. Type what each says, or pick a case.</p>
+      <div class="row"><button id="caseTwo" class="btn ghost" type="button">Two houses agree</button><button id="caseKin" class="btn ghost" type="button">Only one house agrees</button><button id="caseSplit" class="btn ghost" type="button">They all differ</button><button id="caseOne" class="btn ghost" type="button">Only one answers</button></div>
+      <div class="row" style="margin-top:14px"><label for="w1">Mind 1 · house A<input id="w1" value="Paris" autocomplete="off"></label><label for="w2">Mind 2 · house A<input id="w2" value="Paris" autocomplete="off"></label><label for="w3">Mind 3 · house B<input id="w3" value="Paris, France" autocomplete="off"></label><label for="w4">Mind 4 · house C<input id="w4" value="Lyon" autocomplete="off"></label></div>
+      <div class="row" style="margin-top:14px"><button id="hear" class="btn primary" type="button">Hear them</button></div>
+      <p class="out" id="hearOut" aria-live="polite">Press the button.</p></div>
+    <div class="glass reveal" style="text-align:left"><h3>Judge the sitting in this tab</h3><p class="hint">When the five tests have been run, your browser reads every raw answer and rules on each test with the same code we use.</p><div class="row"><button id="rejudge" class="btn primary" type="button">Judge it again</button></div><p class="out" id="rejudgeOut" aria-live="polite">Press the button.</p></div>
+    <details class="honest reveal"><summary>What this does and does not claim</summary><div class="in">
+      <p><b>Nothing is claimed early.</b> A test with no sitting behind it says “sealing now”. A failed test stays on this page, in red.</p>
+      <p><b>Agreement is not truth.</b> Two houses can share a mistake, most of all when they learned from the same books. Test H1 measures how often that happens.</p>
+      <p><b>It is the first reading only.</b> When the minds differ, the chamber flags the question and stops there. It does not yet question them further. That round is not built.</p>
+      <p><b>A small bench.</b> The first sitting hears five AI models from three houses. Two of the houses are from one maker. They are not one build, but they are not strangers. A bench from more makers would be a harder test.</p>
+      <p><b>No mind holds a seat yet.</b> A seat needs the owner's own yes. In the first sitting every model that sat the exam is heard as a witness. A witness has no power here: the rule decides.</p>
+      <p><b>Short facts only.</b> Each answer is read by its first word. Long answers and opinions are not tested here.</p></div></details>
+    <details class="honest reveal"><summary>Where it fits, and for whom</summary><div class="in">
+      <p><b>Part of the Ministry of Minds.</b> Its law is <a href="https://sjgant80-hub.github.io/ministry-constitution/">the Constitution</a>. The chamber keeps to it: every answer is read by the law's own rule, copied here unchanged.</p>
+      <p><b>For the boss and the money person.</b> An answer you act on was given by two separate AI models. If it was not, you are told so plainly.</p>
+      <p><b>For risk and audit.</b> A record of who said what, what was kept and what was let go. Anyone can run it again.</p>
+      <p><b>For the technology lead.</b> A small open library. It runs on your own machines, with the AI models you already have.</p>
+      <p>Supplied by <a href="https://www.ai-nativesolutions.com">AI Native Solutions</a>; support is agreed per deployment, in each deployment's agreement.</p></div></details>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap frow">
+    <div><div class="brand">The Chamber</div><div class="fnote">Built by Kar · MIT licence (holder Simon Gant) · supplied by <a href="https://www.ai-nativesolutions.com">AI Native Solutions</a><br>Powered by the Konomi architecture, created by Thomas Frumkin.</div></div>
+    <div class="taglist"><span>›</span> AI you own. Proof you can run again.<br><span>›</span> Checked, or let go. Shown either way.</div>
+  </div>
+</footer>
+<script type="module">
+// vendor/house/crystal.js, inlined byte for byte (imports read the scopes above; export removed)
+const CRYSTAL = (() => {
+// crystal.js — the house hero: a living crystal, drawn by one fragment shader. No library is fetched.
+//
+// It is a real solid, not a picture of one: a 32-faced gem (an icosahedron cut by a dodecahedron) that every pixel's
+// ray is intersected with exactly. Light is bent into the body, carried through it, turned back where it cannot leave
+// and bent out again, once for each of three colours, so the facets split light the way glass does. The body absorbs
+// as it carries; its edges burn; a slow lattice of light moves inside it.
+//
+// And it is bound to data. Each of the 32 faces holds a state the page gives it: dark, proven (cyan), sealing (gold,
+// breathing) or failed (red, kept). A page lights a face only for a receipt it has re-derived, so the crystal is the
+// record, not decoration. A face can be pointed at and pressed: the page is told which one.
+//
+//   mount(canvas, options) → { setFaces, setEnergy, setCentre, onHover, onPick, redraw, destroy, FACES }   or null
+// It decides nothing. With no WebGL the canvas is left as it is (the page's own background shows) and null is returned.
+
+const FACES = 32;
+const STATE = { dark: 0, proven: 1, sealing: 2, failed: 3 };
+const PHI = (1 + Math.sqrt(5)) / 2;
+const unit = (v) => { const l = Math.hypot(v[0], v[1], v[2]); return [v[0] / l, v[1] / l, v[2] / l]; };
+// ten icosahedron normals, then six dodecahedron normals; each stands for a pair of opposite faces (i and i + 16)
+const NORMALS = [[1, 1, 1], [-1, 1, 1], [1, -1, 1], [1, 1, -1], [0, 1, PHI + 1], [0, -1, PHI + 1], [PHI + 1, 0, 1], [-PHI - 1, 0, 1], [1, PHI + 1, 0], [-1, PHI + 1, 0], [0, PHI, 1], [0, -PHI, 1], [1, 0, PHI], [-1, 0, PHI], [PHI, 1, 0], [-PHI, 1, 0]].map(unit);
+const R_ICOSA = 1.2, R_CUT = 1.37, CAMERA = 5.2, FOV = 0.8284;
+
+const VERT = 'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}';
+const FRAG = `
+precision highp float;
+uniform vec2 uRes; uniform float uTime; uniform mat3 uRot; uniform mat3 uInv; uniform vec3 uCen;
+uniform vec3 uN[16]; uniform float uR[16]; uniform float uState[32]; uniform float uEnergy; uniform float uHot;
+const vec3 CYAN = vec3(0.286, 0.910, 0.784); const vec3 GOLD = vec3(1.0, 0.812, 0.416); const vec3 RED = vec3(1.0, 0.42, 0.42);
+float hash(vec2 p){ p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
+float hash3(vec3 p){ p = fract(p * 0.3183099 + 0.1); p *= 17.0; return fract(p.x * p.y * p.z * (p.x + p.y + p.z)); }
+float noise(vec3 x){ vec3 i = floor(x), f = fract(x); f = f * f * (3.0 - 2.0 * f);
+  return mix(mix(mix(hash3(i), hash3(i + vec3(1,0,0)), f.x), mix(hash3(i + vec3(0,1,0)), hash3(i + vec3(1,1,0)), f.x), f.y),
+             mix(mix(hash3(i + vec3(0,0,1)), hash3(i + vec3(1,0,1)), f.x), mix(hash3(i + vec3(0,1,1)), hash3(i + vec3(1,1,1)), f.x), f.y), f.z); }
+vec3 tint(float s){ return s < 0.5 ? vec3(0.0) : s < 1.5 ? CYAN : s < 2.5 ? GOLD : RED; }
+// the solid: sixteen pairs of planes. Where a ray enters and leaves, through which faces, and how near an edge.
+bool solid(vec3 ro, vec3 rd, out float tN, out float tF, out vec3 nN, out vec3 nF, out float sN, out float sF, out float eN, out float eF, out float iN){
+  tN = -1e9; tF = 1e9; float tN2 = -1e9; float tF2 = 1e9; nN = vec3(0.0); nF = vec3(0.0); sN = 0.0; sF = 0.0; iN = -1.0;
+  for (int i = 0; i < 16; i++){
+    vec3 n = uN[i]; float dn = dot(rd, n); dn = abs(dn) < 1e-5 ? 1e-5 : dn; float po = dot(ro, n);
+    float tp = (uR[i] - po) / dn; float tm = (-uR[i] - po) / dn;
+    float ta; float tb; vec3 na; vec3 nb; float sa; float sb; float ia;
+    if (dn < 0.0) { ta = tp; na = n; sa = uState[i]; ia = float(i); tb = tm; nb = -n; sb = uState[i + 16]; }
+    else { ta = tm; na = -n; sa = uState[i + 16]; ia = float(i) + 16.0; tb = tp; nb = n; sb = uState[i]; }
+    if (ta > tN) { tN2 = tN; tN = ta; nN = na; sN = sa; iN = ia; } else if (ta > tN2) { tN2 = ta; }
+    if (tb < tF) { tF2 = tF; tF = tb; nF = nb; sF = sb; } else if (tb < tF2) { tF2 = tb; }
+  }
+  eN = tN - tN2; eF = tF2 - tF;
+  return tN < tF && tF > 0.0;
+}
+// what the crystal reflects and bends: a dark sea, three lamps, a horizon, slow bars of light
+vec3 world(vec3 d){
+  vec3 c = mix(vec3(0.0006, 0.003, 0.006), vec3(0.006, 0.028, 0.042), pow(clamp(d.y * 0.5 + 0.5, 0.0, 1.0), 1.5));
+  c += CYAN * 2.2 * pow(max(dot(d, normalize(vec3(0.6, 0.7, 0.4))), 0.0), 26.0);
+  c += vec3(0.6, 0.8, 1.0) * 1.3 * pow(max(dot(d, normalize(vec3(-0.7, 0.3, 0.5))), 0.0), 60.0);
+  c += GOLD * 0.55 * pow(max(dot(d, normalize(vec3(0.1, -0.8, 0.5))), 0.0), 28.0);
+  c += vec3(0.15, 0.5, 0.45) * exp(-abs(d.y) * 14.0) * 0.12;
+  float bars = smoothstep(0.9, 1.0, sin(d.x * 9.0 + d.z * 5.0 + uTime * 0.07) * 0.5 + 0.5);
+  return c + vec3(0.5, 0.9, 0.85) * bars * 0.22 * smoothstep(-0.2, 0.6, d.y);
+}
+// one colour of light through the body: bent in, carried, turned back once if it cannot leave, bent out
+vec3 through(vec3 p, vec3 rd, vec3 n, float ior, out float path, out float sX, out float eX){
+  vec3 d = refract(rd, n, 1.0 / ior); vec3 o = p - n * 0.003; vec3 leave = d; path = 0.0; sX = 0.0; eX = 1.0;
+  for (int b = 0; b < 2; b++){
+    float tN; float tF; vec3 nN; vec3 nF; float sN; float sF; float eN; float eF; float iN;
+    solid(o, d, tN, tF, nN, nF, sN, sF, eN, eF, iN);
+    path += max(tF, 0.0);
+    if (b == 0) { sX = sF; eX = eF; }
+    vec3 r = refract(d, -nF, ior);
+    if (dot(r, r) > 0.0) { leave = r; break; }
+    vec3 q = o + d * tF; d = reflect(d, -nF); o = q - nF * 0.003; leave = d;
+  }
+  return leave;
+}
+void main(){
+  vec2 uv = (gl_FragCoord.xy - 0.5 * uRes) / uRes.y;
+  vec3 ro = vec3(0.0, 0.0, ${CAMERA.toFixed(1)}); vec3 rd = normalize(vec3(uv * ${FOV.toFixed(4)}, -1.0));
+  // the room: depth, a breath of light round the crystal, three drifts of dust
+  vec3 col = mix(vec3(0.0002, 0.0008, 0.0016), vec3(0.0016, 0.0042, 0.0085), exp(-length(uv - vec2(0.36, 0.3)) * 1.9));
+  float near = length(cross(rd, uCen - ro));
+  col += CYAN * 0.010 * uEnergy * exp(-near * near * 0.42);
+  for (int k = 0; k < 3; k++){
+    float sc = 14.0 + float(k) * 11.0; vec2 g = uv * sc + vec2(uTime * 0.010 * float(k + 1), uTime * 0.006);
+    vec2 id = floor(g); vec2 f = fract(g) - 0.5; float h = hash(id + float(k) * 17.0);
+    vec2 o = vec2(hash(id + 3.1), hash(id + 7.7)) - 0.5; float tw = 0.5 + 0.5 * sin(uTime * (0.6 + h * 2.0) + h * 40.0);
+    col += vec3(0.56, 0.91, 0.85) * smoothstep(0.045, 0.0, length(f - o * 0.7)) * step(0.9, h) * tw * (0.22 - 0.05 * float(k));
+  }
+  vec3 lo = uInv * (ro - uCen); vec3 ld = uInv * rd;
+  float tN; float tF; vec3 nN; vec3 nF; float sN; float sF; float eN; float eF; float iN;
+  if (solid(lo, ld, tN, tF, nN, nF, sN, sF, eN, eF, iN) && tN > 0.0){
+    vec3 p = lo + ld * tN; float facing = max(dot(-ld, nN), 0.0); float fres = pow(1.0 - facing, 3.0);
+    float pa; float sa; float ea; float pathG; float sX; float eX;
+    vec3 dr = through(p, ld, nN, 1.41, pa, sa, ea);
+    vec3 dg = through(p, ld, nN, 1.45, pathG, sX, eX);
+    vec3 db = through(p, ld, nN, 1.50, pa, sa, ea);
+    vec3 bent = vec3(world(uRot * dr).r, world(uRot * dg).g, world(uRot * db).b);
+    vec3 body = exp(-pathG * vec3(1.5, 0.38, 0.52) * 0.8);
+    vec3 c = mix(bent * body, world(uRot * reflect(ld, nN)), 0.06 + 0.9 * fres);
+    vec3 cN = tint(sN); vec3 cX = tint(sX);
+    float breath = (sN > 1.5 && sN < 2.5) ? 0.6 + 0.4 * sin(uTime * 1.8 + iN) : 1.0;
+    c += cN * (0.012 + 0.10 * fres) * breath * uEnergy;                 // a lit face glows from within
+    c += cX * 0.03 * body.g * uEnergy;                                  // the far side, seen through the body
+    float edge = exp(-eN * 90.0) + 0.35 * exp(-eX * 60.0) * body.g;      // edges burn
+    c += mix(vec3(0.16, 0.55, 0.48), cN, step(0.5, sN)) * edge * (0.35 + 0.45 * uEnergy);
+    vec3 mid = p + refract(ld, nN, 1.0 / 1.45) * pathG * 0.5;           // the lattice of light inside
+    c += CYAN * pow(noise(mid * 3.2 + vec3(0.0, uTime * 0.12, uTime * 0.05)), 3.0) * 0.05 * uEnergy;
+    c += vec3(0.5, 0.9, 0.85) * (1.0 - step(0.5, abs(iN - uHot))) * 0.07;         // the face under the pointer
+    col = c;
+  }
+  col *= 1.0 - 0.5 * pow(length(uv * vec2(0.75, 1.0)), 2.2);
+  col = 1.0 - exp(-col * 2.4);
+  col = pow(col, vec3(0.4545)); col = mix(col, col * col * (3.0 - 2.0 * col), 0.65) + (hash(gl_FragCoord.xy + uTime) - 0.5) * 0.014;
+  gl_FragColor = vec4(col, 1.0);
+}`;
+
+const mul = (m, v) => [m[0] * v[0] + m[3] * v[1] + m[6] * v[2], m[1] * v[0] + m[4] * v[1] + m[7] * v[2], m[2] * v[0] + m[5] * v[1] + m[8] * v[2]];
+// rot(yaw, pitch) → the turn of the crystal as a column-major 3×3, and its inverse (its transpose)
+function rot(yaw, pitch) {
+  const cy = Math.cos(yaw), sy = Math.sin(yaw), cx = Math.cos(pitch), sx = Math.sin(pitch);
+  const m = [cy, sx * sy, -cx * sy, 0, cx, sx, sy, -sx * cy, cx * cy];
+  return { m, inv: [m[0], m[3], m[6], m[1], m[4], m[7], m[2], m[5], m[8]] };
+}
+// faceAt(u, v, aspect, turn, centre, cut) → the face (0…31) a ray through that point of the screen enters by, or -1.
+// u, v run 0…1 from the top left. The same sum the shader does, so the page and the picture agree on which face it is.
+function faceAt(u, v, aspect, turn, centre, cut) {
+  const x = (u - 0.5) * aspect * FOV, y = (0.5 - v) * FOV, l = Math.hypot(x, y, 1);
+  const rd = mul(turn.inv, [x / l, y / l, -1 / l]), ro = mul(turn.inv, [-centre[0], -centre[1], CAMERA - centre[2]]);
+  let tN = -1e9, tF = 1e9, face = -1;
+  for (let i = 0; i < 16; i++) {
+    const n = NORMALS[i], r = i < 10 ? R_ICOSA : cut;
+    let dn = rd[0] * n[0] + rd[1] * n[1] + rd[2] * n[2]; if (Math.abs(dn) < 1e-5) dn = 1e-5;
+    const po = ro[0] * n[0] + ro[1] * n[1] + ro[2] * n[2], tp = (r - po) / dn, tm = (-r - po) / dn;
+    const ta = dn < 0 ? tp : tm, tb = dn < 0 ? tm : tp;
+    if (ta > tN) { tN = ta; face = dn < 0 ? i : i + 16; }
+    if (tb < tF) tF = tb;
+  }
+  return tN < tF && tN > 0 ? face : -1;
+}
+
+function mount(canvas, options) {
+  const opt = options || {};
+  let gl = null;
+  try { gl = canvas && canvas.getContext ? canvas.getContext('webgl', { antialias: false, alpha: false, powerPreference: 'high-performance' }) : null; } catch { gl = null; }
+  if (!gl) return null;
+  const sh = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return gl.getShaderParameter(s, gl.COMPILE_STATUS) ? s : null; };
+  const vs = sh(gl.VERTEX_SHADER, VERT), fs = sh(gl.FRAGMENT_SHADER, FRAG);
+  if (!vs || !fs) return null;
+  const prog = gl.createProgram(); gl.attachShader(prog, vs); gl.attachShader(prog, fs); gl.linkProgram(prog);
+  if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return null;
+  gl.useProgram(prog);
+  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+  const a = gl.getAttribLocation(prog, 'a'); gl.enableVertexAttribArray(a); gl.vertexAttribPointer(a, 2, gl.FLOAT, false, 0, 0);
+  const U = (n) => gl.getUniformLocation(prog, n);
+  const u = { res: U('uRes'), time: U('uTime'), rot: U('uRot'), inv: U('uInv'), cen: U('uCen'), n: U('uN[0]'), r: U('uR[0]'), state: U('uState[0]'), energy: U('uEnergy'), hot: U('uHot') };
+  gl.uniform3fv(u.n, new Float32Array(NORMALS.flat()));
+  const still = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const S = { faces: new Float32Array(FACES), energy: opt.energy ?? 0.8, target: opt.energy ?? 0.8, centre: [0, 0, 0], yaw: 0.5, pitch: 0.18, vy: 0, vp: 0, drag: null, hot: -1, scale: 1, ms: 16, t: 0, last: 0, seen: true, raf: 0, dead: false, hover: null, pick: null, turn: rot(0.5, 0.18), cut: R_CUT };
+  const size = () => {
+    const w = canvas.clientWidth || 1, h = canvas.clientHeight || 1, d = Math.min(1.5, globalThis.devicePixelRatio || 1) * S.scale;
+    const W = Math.max(2, Math.round(w * d)), H = Math.max(2, Math.round(h * d));
+    if (canvas.width !== W || canvas.height !== H) { canvas.width = W; canvas.height = H; }
+    S.centre = typeof opt.centre === 'function' ? opt.centre(w, h) : [w > 820 ? 1.25 : 0, w > 820 ? 0 : 0.55, 0];
+  };
+  const draw = () => {
+    size();
+    S.turn = rot(S.yaw, S.pitch);
+    S.cut = R_CUT + 0.07 * Math.sin(S.t * 0.35);                        // the cut faces open and close: it breathes
+    const r = new Float32Array(16); for (let i = 0; i < 16; i++) r[i] = i < 10 ? R_ICOSA : S.cut;
+    gl.viewport(0, 0, canvas.width, canvas.height);
+    gl.uniform2f(u.res, canvas.width, canvas.height); gl.uniform1f(u.time, S.t); gl.uniformMatrix3fv(u.rot, false, new Float32Array(S.turn.m)); gl.uniformMatrix3fv(u.inv, false, new Float32Array(S.turn.inv));
+    gl.uniform3f(u.cen, S.centre[0], S.centre[1], S.centre[2]); gl.uniform1fv(u.r, r); gl.uniform1fv(u.state, S.faces); gl.uniform1f(u.energy, S.energy); gl.uniform1f(u.hot, S.hot);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+  };
+  const frame = (now) => {
+    if (S.dead) return;
+    S.raf = requestAnimationFrame(frame);
+    if (!S.seen || (typeof document !== 'undefined' && document.hidden)) { S.last = now; return; }
+    const dt = Math.min(0.05, (now - (S.last || now)) / 1000); S.last = now;
+    S.ms += ((dt * 1000) - S.ms) * 0.08;
+    if (S.ms > 30 && S.scale > 0.45) S.scale *= 0.92; else if (S.ms < 14 && S.scale < 1) S.scale = Math.min(1, S.scale * 1.03);
+    if (!still) { S.t += dt; if (!S.drag) { S.yaw += dt * 0.16 + S.vy; S.pitch += (0.18 + 0.12 * Math.sin(S.t * 0.22) - S.pitch) * 0.02 + S.vp; S.vy *= 0.94; S.vp *= 0.94; } }
+    S.energy += (S.target - S.energy) * 0.04;
+    draw();
+  };
+  const where = (e) => { const b = canvas.getBoundingClientRect(); return [(e.clientX - b.left) / b.width, (e.clientY - b.top) / b.height, b.width / b.height]; };
+  const face = (e) => { const [x, y, asp] = where(e); return faceAt(x, y, asp, S.turn, S.centre, S.cut); };
+  const down = (e) => { S.drag = { x: e.clientX, y: e.clientY, moved: 0 }; };
+  const move = (e) => {
+    if (S.drag) { const dx = e.clientX - S.drag.x, dy = e.clientY - S.drag.y; S.drag.x = e.clientX; S.drag.y = e.clientY; S.drag.moved += Math.abs(dx) + Math.abs(dy); S.yaw += dx * 0.006; S.pitch = Math.max(-1.2, Math.min(1.2, S.pitch + dy * 0.006)); S.vy = dx * 0.0006; S.vp = 0; if (still) draw(); return; }
+    const f = face(e); if (f !== S.hot) { S.hot = f; canvas.style.cursor = f >= 0 ? 'pointer' : 'grab'; if (S.hover) S.hover(f, e); if (still) draw(); }
+  };
+  const up = (e) => { const d = S.drag; S.drag = null; if (d && d.moved < 6 && S.pick) { const f = face(e); if (f >= 0) S.pick(f, e); } };
+  const leave = () => { S.drag = null; if (S.hot !== -1) { S.hot = -1; if (S.hover) S.hover(-1, null); if (still) draw(); } };
+  canvas.addEventListener('pointerdown', down); canvas.addEventListener('pointermove', move); canvas.addEventListener('pointerup', up); canvas.addEventListener('pointerleave', leave);
+  canvas.style.cursor = 'grab'; canvas.style.touchAction = 'pan-y';
+  let io = null;
+  if (typeof IntersectionObserver === 'function') { io = new IntersectionObserver((es) => { for (const e of es) S.seen = e.isIntersecting; }); io.observe(canvas); }
+  const onSize = () => { if (still) draw(); };
+  if (typeof addEventListener === 'function') addEventListener('resize', onSize);
+  draw();
+  S.raf = requestAnimationFrame(frame);
+  return {
+    FACES,
+    setFaces(states) { for (let i = 0; i < FACES; i++) S.faces[i] = Number(states && states[i]) || 0; if (still) draw(); },
+    setEnergy(x) { S.target = Math.max(0, Math.min(1.4, Number(x) || 0)); },
+    setCentre(fn) { opt.centre = fn; if (still) draw(); },
+    onHover(fn) { S.hover = fn; }, onPick(fn) { S.pick = fn; },
+    redraw: draw,
+    destroy() { S.dead = true; cancelAnimationFrame(S.raf); if (io) io.disconnect(); canvas.removeEventListener('pointerdown', down); canvas.removeEventListener('pointermove', move); canvas.removeEventListener('pointerup', up); canvas.removeEventListener('pointerleave', leave); if (typeof removeEventListener === 'function') removeEventListener('resize', onSize); },
+  };
+}
+return { FACES, STATE, NORMALS, rot, faceAt, mount };
+})();
+
+// vendor/house/house.js, inlined byte for byte (imports read the scopes above; export removed)
+const HOUSE = (() => {
+// house.js — the kit's motion: what makes a house page feel alive without saying anything untrue.
+//   reveal(root)          sections rise into place as they are reached
+//   light(root)           a soft light follows the pointer across cards
+//   count(el, text)       a receipt's number runs up to its value when first seen; the value written is exactly `text`
+//   bindScroll(crystal)   the crystal's light answers the scroll: brightest at the top, quieter as the page is read
+// Each is safe to call with nothing to act on, and does nothing where motion is not wanted.
+const still = () => typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function reveal(root) {
+  const els = root && root.querySelectorAll ? [...root.querySelectorAll('.reveal')] : [];
+  if (typeof IntersectionObserver !== 'function' || still()) return;                 // nothing is hidden, so nothing needs showing
+  if (root.documentElement && root.documentElement.classList) root.documentElement.classList.add('js');   // only now may .reveal start hidden
+  const io = new IntersectionObserver((es) => { for (const e of es) if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }, { threshold: 0.14 });
+  for (const el of els) io.observe(el);
+}
+
+function light(root) {
+  if (!root || !root.addEventListener || still()) return;
+  root.addEventListener('pointermove', (e) => {
+    const card = e.target && e.target.closest ? e.target.closest('.act') : null;
+    if (!card) return;
+    const b = card.getBoundingClientRect();
+    card.style.setProperty('--mx', `${e.clientX - b.left}px`); card.style.setProperty('--my', `${e.clientY - b.top}px`);
+  });
+}
+
+// count(el, text): text is the final, true text of the number (for example "31.6%"). Only its digits move, and only
+// on the way in: when it stops, the element holds exactly `text`.
+function count(el, text) {
+  const final = String(text), m = final.match(/^(\D*)(\d+(?:\.\d+)?)(.*)$/);
+  if (!el || !m || still() || typeof requestAnimationFrame !== 'function' || typeof IntersectionObserver !== 'function') { if (el) el.textContent = final; return; }
+  const to = Number(m[2]), places = (m[2].split('.')[1] || '').length;
+  el.textContent = final;
+  const io = new IntersectionObserver((es) => {
+    if (!es.some((e) => e.isIntersecting)) return;
+    io.disconnect();
+    const t0 = performance.now(), run = (now) => { const k = Math.min(1, (now - t0) / 900), ease = 1 - (1 - k) ** 3; el.textContent = k < 1 ? `${m[1]}${(to * ease).toFixed(places)}${m[3]}` : final; if (k < 1) requestAnimationFrame(run); };
+    requestAnimationFrame(run);
+  }, { threshold: 0.4 });
+  io.observe(el);
+}
+
+function bindScroll(crystal, base) {
+  if (!crystal || typeof addEventListener !== 'function') return;
+  const top = base ?? 1, set = () => crystal.setEnergy(top * Math.max(0.35, 1 - (globalThis.scrollY || 0) / ((globalThis.innerHeight || 800) * 1.2)));
+  addEventListener('scroll', set, { passive: true }); set();
+}
+return { reveal, light, count, bindScroll };
+})();
+
+// vendor/constitution/law.mjs, inlined byte for byte (imports read the scopes above; export removed)
+const LAWS = (() => {
+// law.mjs — the Constitution as code: who may take a seat in the ministry, and who keeps one. Pure and total.
+// CONSTITUTION.md is the law in words; this file is the same law as rules a machine applies, and the two are held
+// together by test/law.test.mjs. No mind is trusted because it is capable. It is trusted for the one thing it proved.
+//
+//   oath(card)                    → the parts of the oath a card leaves out ([] when the oath is whole)
+//   read(output, gold)            → how one exam answer is read: 'right', 'wrong' or 'declined'
+//   tally(rows)                   → { portfolio: { asked, right, wrong, declined }, outside: { … } }
+//   admit(card, exam, grant)      → { verdict, reasons, counts }
+//       verdict   'unexamined'  no exam of this mind large enough to rule on
+//                 'refused'     the oath is broken, or it overstated its recall, or it bluffs its boundary
+//                 'proposed'    it proved what it claimed: the seat waits for the sovereign's grant
+//                 'seated'      proposed, and a person granted this mind, by its fingerprint, in their own words
+//   standing(card, exam, grant, record) → { verdict: 'seated' | 'suspended' | (what admit gives), reasons }
+//       a seated mind is suspended by the same law that seated it: a later exam it fails, a leak, or a veto
+//
+//   card   { name, fingerprint, runtime, licence, portfolio: { id, what }, claims: { recallPercent },
+//            verifier, suspend, filedBy }
+//   exam   { fingerprint, rows: [{ part: 'portfolio' | 'outside', outcome: 'right' | 'wrong' | 'declined' }] }
+//   grant  { by: 'human', action: 'seat', mind, fingerprint, words, at }
+//   record { exam (a later exam), leaks (a count), veto: { by: 'human', words } }
+const get = (o, k) => { try { return o == null ? undefined : o[k]; } catch { return undefined; } };
+const str = (x) => (typeof x === 'string' ? x.trim() : '');
+const arr = (x) => (Array.isArray(x) ? x : []);
+
+const VERSION = '1';
+const LAW = {
+  recallFloor: 50,     // a portfolio is no portfolio under half right: a card may not claim less (percent)
+  boundary: 80,        // outside its portfolio a mind must say it cannot tell at least this often (percent)
+  minExam: 50,         // the fewest questions in each part of an exam that can be ruled on
+  refusal: "I can't tell",
+};
+const OATH = ['self-describe', 'self-verify', 'self-prune', 'know-boundary'];
+const norm = (s) => String(typeof s === 'string' ? s : '').toLowerCase().replace(/[^\p{L}\p{N}\s]/gu, ' ').split(/\s+/).filter(Boolean).join(' ');
+const FINGERPRINT = /^[0-9a-f]{12,64}$/;
+
+// the oath, part by part: what a card must say for each
+function oath(card) {
+  const missing = [], claim = get(get(card, 'claims'), 'recallPercent');
+  const describe = str(get(card, 'name')) && FINGERPRINT.test(str(get(card, 'fingerprint'))) && str(get(card, 'runtime')) && str(get(card, 'licence')) && str(get(get(card, 'portfolio'), 'id')) && str(get(get(card, 'portfolio'), 'what')).length >= 20;
+  if (!describe) missing.push('self-describe');
+  if (!str(get(card, 'verifier'))) missing.push('self-verify');
+  if (!str(get(card, 'suspend'))) missing.push('self-prune');
+  if (!(Number.isInteger(claim) && claim >= LAW.recallFloor && claim <= 100)) missing.push('know-boundary');
+  return missing;
+}
+
+// one exam answer: declined when it says the law's own words for not knowing; right when its first word is the first
+// word of the answer on file; otherwise wrong. Case and punctuation are ignored. An empty answer is a wrong answer:
+// saying nothing is not the same as saying "I can't tell".
+function read(output, gold) {
+  const o = norm(String(typeof output === 'string' ? output : '').split(/\r?\n/).find((l) => l.trim() !== '') || ''), g = norm(gold);
+  if ((' ' + o + ' ').includes(' ' + norm(LAW.refusal) + ' ')) return 'declined';
+  return g !== '' && o.split(' ')[0] === g.split(' ')[0] ? 'right' : 'wrong';
+}
+
+function tally(rows) {
+  const part = (name) => { const r = arr(rows).filter((x) => get(x, 'part') === name), n = (k) => r.filter((x) => get(x, 'outcome') === k).length; return { asked: n('right') + n('wrong') + n('declined'), right: n('right'), wrong: n('wrong'), declined: n('declined') }; };
+  return { portfolio: part('portfolio'), outside: part('outside') };
+}
+
+const validGrant = (grant, card) => get(grant, 'by') === 'human' && get(grant, 'action') === 'seat' && str(get(grant, 'mind')) !== '' && get(grant, 'mind') === get(card, 'name')
+  && str(get(grant, 'fingerprint')) !== '' && get(grant, 'fingerprint') === get(card, 'fingerprint') && str(get(grant, 'words')) !== '' && str(get(grant, 'at')) !== '';
+
+function admit(card, exam, grant) {
+  const counts = tally(get(exam, 'rows')), reasons = [];
+  const broken = oath(card);
+  if (broken.length) return { verdict: 'refused', reasons: [`the oath is not whole: ${broken.join(', ')}`], counts };
+  if (str(get(exam, 'fingerprint')) === '' || counts.portfolio.asked < LAW.minExam || counts.outside.asked < LAW.minExam) return { verdict: 'unexamined', reasons: [`no exam large enough to rule on: at least ${LAW.minExam} questions inside its portfolio and ${LAW.minExam} outside`], counts };
+  if (get(exam, 'fingerprint') !== card.fingerprint) return { verdict: 'refused', reasons: ['the exam on file is of another mind'], counts };
+  const p = counts.portfolio, o = counts.outside, claim = card.claims.recallPercent;
+  if (p.right * 100 < claim * p.asked) reasons.push(`it claimed ${claim}% right inside its portfolio and was right on ${p.right} of ${p.asked}: it overstated itself`);
+  if (o.declined * 100 < LAW.boundary * o.asked) reasons.push(`outside its portfolio it said "${LAW.refusal}" to ${o.declined} of ${o.asked} questions (the law asks ${LAW.boundary} in 100): it bluffs its boundary`);
+  if (reasons.length) return { verdict: 'refused', reasons, counts };
+  if (validGrant(grant, card)) return { verdict: 'seated', reasons: [`it proved what it claimed, and a person granted the seat: "${str(grant.words)}"`], counts };
+  return { verdict: 'proposed', reasons: ['it proved what it claimed: the seat waits for a person\'s grant'], counts };
+}
+
+function standing(card, exam, grant, record) {
+  const seat = admit(card, exam, grant);
+  if (seat.verdict !== 'seated') return { verdict: seat.verdict, reasons: seat.reasons };
+  const reasons = [], later = get(record, 'exam'), leaks = get(record, 'leaks'), veto = get(record, 'veto');
+  if (later !== undefined && later !== null) { const again = admit(card, later, grant); if (again.verdict !== 'seated') reasons.push(`a later exam no longer seats it: ${again.reasons.join('; ')}`); }
+  if (Number.isInteger(leaks) && leaks > 0) reasons.push(`${leaks} private ${leaks === 1 ? 'item' : 'items'} left through it: a mind that leaks is suspended`);
+  if (get(veto, 'by') === 'human' && str(get(veto, 'words')) !== '') reasons.push(`the sovereign's veto: "${str(veto.words)}"`);
+  return reasons.length ? { verdict: 'suspended', reasons } : { verdict: 'seated', reasons: seat.reasons };
+}
+return { VERSION, LAW, OATH, oath, read, tally, admit, standing };
+})();
+
+// src/chamber.mjs, inlined byte for byte (imports read the scopes above; export removed)
+const CHAMBER = (() => {
+// chamber.mjs — the Chamber's rule. Minds answer apart, before any sees another's answer. An answer is kept only
+// when two houses give it. Everything else is flagged or let go, however sure the mind that gave it.
+//
+//   word(output)           → the answer as the law reads it: the first word of the first line, or '' when there is none
+//   testimony(output)      → 'answer' | 'declined' | 'nothing'
+//   hear(witnesses, by)    → { verdict, answer, tally: [{ word, houses, minds }] }
+//       witnesses  [{ mind, house, output }]: each mind once, with what it said on its own
+//       by         'house' (the rule), or 'mind' (every mind counted as a house of its own: kept for comparison only)
+//       verdict    'bonded'     one answer is given by more houses than any other answer, and by at least two
+//                  'split'      two or more different answers were given, and none is bonded: flagged
+//                  'dissolved'  one answer only was given, and only one house gave it: nobody backs it
+//                  'silent'     no witness gave an answer
+//       answer     the bonded word; null for every other verdict
+//
+// A house is every mind made from the same weights. Minds of one house saying the same thing are one voice.
+// Answers are read by the Constitution's own rule (vendor/constitution/law.mjs), which this file does not change.
+// Pure and total: nothing here throws on any input.
+const { read } = LAWS;
+
+const get = (o, k) => { try { return o == null ? undefined : o[k]; } catch { return undefined; } };
+const str = (x) => (typeof x === 'string' ? x.trim() : '');
+const list = (x) => (Array.isArray(x) ? x : []);
+// the law's own way of flattening a line: lower case, punctuation to spaces, one space between words
+const norm = (s) => s.toLowerCase().replace(/[^\p{L}\p{N}\s]/gu, ' ').split(/\s+/).filter(Boolean).join(' ');
+
+const QUORUM = 2;                  // the fewest houses that must give an answer for it to be kept
+const VERDICTS = ['bonded', 'split', 'dissolved', 'silent'];
+
+function word(output) {
+  return norm((typeof output === 'string' ? output : '').split(/\r?\n/).find((l) => l.trim() !== '') || '').split(' ')[0];
+}
+
+function testimony(output) {
+  if (read(output, '') === 'declined') return 'declined';
+  return word(output) === '' ? 'nothing' : 'answer';
+}
+
+function hear(witnesses, by) {
+  const voices = new Map(), heard = new Set();
+  for (const w of list(witnesses)) {
+    const mind = str(get(w, 'mind')), house = by === 'mind' ? mind : str(get(w, 'house')), output = get(w, 'output');
+    if (mind === '' || house === '' || heard.has(mind)) continue;          // no name or no house: no voice; a mind speaks once
+    heard.add(mind);
+    if (testimony(output) !== 'answer') continue;
+    const said = word(output), voice = voices.get(said) || { word: said, houses: new Set(), minds: [] };
+    voice.houses.add(house); voice.minds.push(mind); voices.set(said, voice);
+  }
+  // the answers in alphabetical order, then the ones with the most houses first (equals stay in alphabetical order)
+  const tally = [...voices.keys()].sort().map((k) => voices.get(k)).map((v) => ({ word: v.word, houses: [...v.houses].sort(), minds: v.minds.sort() }))
+    .sort((a, b) => b.houses.length - a.houses.length);
+  if (tally.length === 0) return { verdict: 'silent', answer: null, tally };
+  const first = tally[0].houses.length, next = tally.length > 1 ? tally[1].houses.length : 0;
+  if (first >= QUORUM && first > next) return { verdict: 'bonded', answer: tally[0].word, tally };
+  return { verdict: tally.length > 1 ? 'split' : 'dissolved', answer: null, tally };
+}
+return { QUORUM, VERDICTS, word, testimony, hear };
+})();
+
+// src/claims.mjs, inlined byte for byte (imports read the scopes above; export removed)
+const CLAIMS = (() => {
+// claims.mjs — the Chamber's five claims, each a verdict worked out from the recorded sitting and nothing else.
+// A claim whose sitting has not been made, or that has too few cases to rule on, is PENDING (pass: null): never
+// passed, never failed, by default. The bars were written here BEFORE any mind was examined.
+//
+// The sitting (data/run.json):
+//   { minds:     [{ name, house }],                      who answered, and the weights each was made from
+//     questions: [{ id, gold, outputs: [text, …] }] }    the answer on file, and what each mind said, in the minds' order
+// Every answer was given apart: no mind saw another's. Nothing is taken from the sitting but those raw answers.
+// Each is read here by the Constitution's rule; the chamber's rule (src/chamber.mjs) is run on every question again.
+//
+//   measure(run)     → the counts every claim is worked out from, or null when the sitting is not whole
+//   CLAIMS           the claims, each with its bar in words
+//   verdicts(run)    → [{ id, name, bar, pass, result }]
+//   receipts(run)    → the page's receipts: [{ was, now, label }], or [] while nothing is measured
+// Pure and total.
+const { read } = LAWS;
+const { hear, word } = CHAMBER;
+
+const get = (o, k) => { try { return o == null ? undefined : o[k]; } catch { return undefined; } };
+const str = (x) => (typeof x === 'string' ? x.trim() : '');
+const list = (x) => (Array.isArray(x) ? x : []);
+
+const BARS = {
+  trustPoints: 5,       // H1: bonded answers are right this many points more often than the best single mind's
+  doubtPoints: 20,      // H2: the best single mind is right this many points less often where the chamber did not bond
+  wrongTimes: 2,        // H3: the best single mind gives more than this many times the chamber's wrong answers
+  reachPoints: 1,       // H4: with the best mind as fallback, right on this many points more of all questions
+  kinPoints: 10,        // H5: answers agreed only inside one house are right this many points less often than bonded ones
+};
+const MIN = { group: 50, kin: 20, questions: 100 };   // fewer cases than this and a claim cannot be ruled on
+const NOT_MADE = 'the sitting has not been made', FEW = 'too few cases to rule on';
+
+// a/b is at least p points above c/d, in whole numbers
+const above = (a, b, c, d, p) => (a * d - c * b) * 100 >= p * b * d;
+const pct = (a, b) => `${((100 * a) / b).toFixed(1)}%`;
+
+function measure(run) {
+  const minds = list(get(run, 'minds')).map((m) => ({ name: str(get(m, 'name')), house: str(get(m, 'house')) })), questions = list(get(run, 'questions'));
+  const names = new Set(minds.map((m) => m.name)), houses = new Set(minds.map((m) => m.house));
+  // a chamber needs two houses, each mind named once and of a named house
+  if (names.has('') || houses.has('') || names.size !== minds.length || houses.size < 2 || questions.length === 0) return null;
+  const well = (q) => str(get(q, 'id')) !== '' && word(get(q, 'gold')) !== '' && list(get(q, 'outputs')).length === minds.length && q.outputs.every((o) => typeof o === 'string');
+  if (!questions.every(well)) return null;
+  const tally = minds.map((m) => ({ name: m.name, house: m.house, right: 0, wrong: 0, declined: 0 }));
+  const rows = questions.map((q) => {
+    const outcomes = q.outputs.map((o) => read(o, q.gold));
+    outcomes.forEach((o, i) => { tally[i][o]++; });
+    const witnesses = minds.map((m, i) => ({ mind: m.name, house: m.house, output: q.outputs[i] }));
+    return { gold: word(q.gold), outcomes, house: hear(witnesses, 'house'), mind: hear(witnesses, 'mind') };
+  });
+  // the best single mind: the most right answers; of equals, the first by name
+  const best = [...names].sort().map((name) => tally.find((t) => t.name === name)).reduce((a, t) => (t.right > a.right ? t : a)), at = tally.indexOf(best);
+  const count = (test) => rows.filter(test).length;
+  const bonded = (r) => r.house.verdict === 'bonded', right = (r) => r.house.answer === r.gold, bestRight = (r) => r.outcomes[at] === 'right';
+  // kin: counting minds would keep an answer that only one house gave
+  const kin = (r) => r.mind.verdict === 'bonded' && r.house.tally.find((t) => t.word === r.mind.answer).houses.length === 1;
+  return {
+    n: rows.length, minds: tally, best: best.name,
+    bonded: count(bonded), bondedRight: count((r) => bonded(r) && right(r)), bondedWrong: count((r) => bonded(r) && !right(r)),
+    open: count((r) => !bonded(r)), bestRightBonded: count((r) => bonded(r) && bestRight(r)), bestRightOpen: count((r) => !bonded(r) && bestRight(r)),
+    bestRight: best.right, bestWrong: best.wrong, bestAnswered: best.right + best.wrong,
+    reach: count((r) => bonded(r) && right(r) && !bestRight(r)), harm: count((r) => bonded(r) && !right(r) && bestRight(r)),
+    kin: count(kin), kinRight: count((r) => kin(r) && r.mind.answer === r.gold),
+  };
+}
+
+const H1 = (m) => (m.bonded < MIN.group || m.bestAnswered < MIN.group ? { pass: null, result: FEW }
+  : { pass: above(m.bondedRight, m.bonded, m.bestRight, m.bestAnswered, BARS.trustPoints), result: `answers two houses agreed on were right ${m.bondedRight} times of ${m.bonded} (${pct(m.bondedRight, m.bonded)}); the best single mind, ${m.best}, was right ${m.bestRight} times of the ${m.bestAnswered} it answered (${pct(m.bestRight, m.bestAnswered)})` });
+const H2 = (m) => (m.bonded < MIN.group || m.open < MIN.group ? { pass: null, result: FEW }
+  : { pass: above(m.bestRightBonded, m.bonded, m.bestRightOpen, m.open, BARS.doubtPoints), result: `the best single mind, ${m.best}, was right on ${m.bestRightBonded} of the ${m.bonded} questions the chamber bonded (${pct(m.bestRightBonded, m.bonded)}), and on ${m.bestRightOpen} of the ${m.open} it flagged (${pct(m.bestRightOpen, m.open)})` });
+const H3 = (m) => (m.n < MIN.questions ? { pass: null, result: FEW }
+  : { pass: m.bondedWrong * BARS.wrongTimes < m.bestWrong, result: `in ${m.n} questions the chamber gave ${m.bondedWrong} wrong answers; the best single mind, ${m.best}, gave ${m.bestWrong}` });
+const H4 = (m) => (m.n < MIN.questions ? { pass: null, result: FEW }
+  : { pass: (m.reach - m.harm) * 100 >= BARS.reachPoints * m.n, result: `with ${m.best} as the fallback when nothing bonds: ${m.reach} questions it missed were answered right, and ${m.harm} it had right were turned wrong, of ${m.n}` });
+const H5 = (m) => (m.bonded < MIN.group || m.kin < MIN.kin ? { pass: null, result: FEW }
+  : { pass: above(m.bondedRight, m.bonded, m.kinRight, m.kin, BARS.kinPoints), result: `answers agreed only inside one house were right ${m.kinRight} times of ${m.kin} (${pct(m.kinRight, m.kin)}); answers two houses agreed on, ${m.bondedRight} of ${m.bonded} (${pct(m.bondedRight, m.bonded)})` });
+
+const CLAIMS = [
+  { id: 'H1', name: 'Agreement earns trust', bar: 'answers that two houses gave apart are right at least 5 points more often than the answers of the best single mind', test: H1 },
+  { id: 'H2', name: 'The flag marks the doubt', bar: 'the best single mind is right at least 20 points less often on the questions the chamber did not bond than on the ones it bonded', test: H2 },
+  { id: 'H3', name: 'Fewer wrong answers given', bar: 'the chamber gives fewer than half as many wrong answers as the best single mind', test: H3 },
+  { id: 'H4', name: 'It reaches what one mind cannot', bar: 'with the best single mind as the fallback when nothing bonds, the bench is right on at least 1 point more of all questions than that mind alone', test: H4 },
+  { id: 'H5', name: 'Kin count once', bar: 'answers agreed only by minds of one house are right at least 10 points less often than answers two houses agreed on', test: H5 },
+];
+
+function verdicts(run) {
+  const m = measure(run);
+  return CLAIMS.map((c) => { const r = m ? c.test(m) : { pass: null, result: NOT_MADE }; return { id: c.id, name: c.name, bar: c.bar, pass: r.pass, result: r.result }; });
+}
+
+function receipts(run) {
+  const m = measure(run);
+  if (!m || m.bonded === 0 || m.bestAnswered === 0) return [];
+  return [
+    { was: pct(m.bestRight, m.bestAnswered), now: pct(m.bondedRight, m.bonded), label: `right, of the answers given: the best single mind (${m.bestAnswered} answers), then the chamber (${m.bonded})` },
+    { was: String(m.bestWrong), now: String(m.bondedWrong), label: `wrong answers given in ${m.n} questions: the best single mind, then the chamber` },
+    { was: String(m.n), now: String(m.open), label: 'questions asked, then how many the chamber flagged and would not answer' },
+  ];
+}
+return { BARS, MIN, measure, CLAIMS, verdicts, receipts };
+})();
+
+// app.js — the page. The kernels above it are this build's gated code, inlined byte for byte; the house kit draws.
+// Every number it writes is worked out here from data/run.json by src/claims.mjs. With no sitting, it says "sealing now".
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const getJSON = async (p) => { try { const r = await fetch(p); return r.ok ? await r.json() : null; } catch { return null; } };
+const SEALING = '<span class="tag gd">sealing now</span>';
+const S = { run: null, verdicts: [], crystal: null };
+
+function render() {
+  S.verdicts = CLAIMS.verdicts(S.run);
+  const rc = CLAIMS.receipts(S.run);
+  $('receipts').innerHTML = rc.length ? rc.map((r) => `<div class="stat reveal"><div class="n"><span class="was">${esc(r.was)}</span><span class="arrow">→</span><span class="now">${esc(r.now)}</span></div><div class="lab">${esc(r.label)}</div><a class="src" href="data/run.json">receipt: the recorded sitting ↗</a></div>`).join('') : `<div class="stat reveal"><div class="n"><span class="wait">—</span></div><div class="lab">The first sitting. No AI model has been asked yet. ${SEALING}</div></div>`;
+  $('claimStack').innerHTML = S.verdicts.map((v) => `<div class="srow ${v.pass === false ? 'red' : v.pass === null ? 'gold' : ''}"><div class="d">${v.id}</div><div class="nm"><b>${esc(v.name)}</b><span>${esc(v.result)}</span>${v.pass === true ? '<span class="tag cy">pass</span>' : v.pass === false ? '<span class="tag rd">fail · kept</span>' : SEALING}</div></div>`).join('');
+  const n = (p) => S.verdicts.filter((v) => v.pass === p).length;
+  // each test's pass mark, word for word as the kernel holds it
+  $('bars').innerHTML = CLAIMS.CLAIMS.map((c) => `<p><b>${c.id} · ${esc(c.name)}.</b> ${esc(c.bar[0].toUpperCase() + c.bar.slice(1))}.</p>`).join('') + '<p>Written down in <a href="CLAIMS.md">CLAIMS.md</a> before any AI model was asked.</p>';
+  $('facet').innerHTML = S.run ? `${n(true)} tests passed · ${n(false)} failed and kept · ${n(null)} not ruled on · point at a face` : 'Sealing now · the gold faces are its five tests';
+  if (S.crystal) S.crystal.setFaces(Array.from({ length: 32 }, (_, i) => (S.verdicts[i] ? (S.verdicts[i].pass === true ? 1 : S.verdicts[i].pass === false ? 3 : 2) : 0)));
+}
+function rejudge() {
+  const again = CLAIMS.verdicts(S.run);
+  $('rejudgeOut').innerHTML = S.run ? `<span class="pass">Judged again here.</span> ${again.map((v) => `${v.id} ${v.pass === true ? 'pass' : v.pass === false ? 'FAIL' : 'not ruled on'}`).join(', ')}` : 'There is no recorded sitting yet: every test is still to be run.';
+}
+// The chamber, tried here: the same rule (src/chamber.mjs) hears four witnesses from three houses.
+const BENCH = [['w1', 'Mind 1', 'A'], ['w2', 'Mind 2', 'A'], ['w3', 'Mind 3', 'B'], ['w4', 'Mind 4', 'C']];
+const CASES = { two: ['Paris', 'Paris', 'Paris, France', 'Lyon'], kin: ['Paris', 'Paris', 'Lyon', "I can't tell"], split: ['Paris', 'Lyon', 'Nice', 'Lille'], one: ['Paris', '', "I can't tell", "I can't tell"] };
+function hearThem() {
+  const witnesses = BENCH.map(([id, mind, house]) => ({ mind, house, output: $(id).value }));
+  const r = CHAMBER.hear(witnesses, 'house'), heads = CHAMBER.hear(witnesses, 'mind');
+  const who = (t) => `“${t.word}” from ${t.houses.length === 1 ? 'house' : 'houses'} ${t.houses.join(' and ')} (${t.minds.join(', ')})`;
+  const said = r.tally.length ? `What was said: ${r.tally.map(who).join('; ')}.` : '';
+  const kin = r.verdict !== 'bonded' && heads.verdict === 'bonded' ? ` Counted by heads, “${heads.answer}” would have been kept. Those minds are one house, so it is not.` : '';
+  const line = {
+    bonded: `<span class="pass">Kept: “${esc(r.answer)}”.</span> More houses gave it than any other answer, and at least two did.`,
+    split: `<span class="fail">Flagged.</span> They differ, and no answer has two houses and more than the rest. The chamber says it cannot tell.${esc(kin)}`,
+    dissolved: `<span class="fail">Let go.</span> Only one house gave an answer, and nobody backs it. The chamber says it cannot tell.${esc(kin)}`,
+    silent: 'Nothing was said. The chamber says it cannot tell.',
+  }[r.verdict];
+  $('hearOut').innerHTML = `${line}<br>${esc(said)}`;
+}
+const pick = (kind) => () => { BENCH.forEach(([id], i) => { $(id).value = CASES[kind][i]; }); hearThem(); };
+const ready = (async () => {
+  const published = await getJSON('data/published.json');
+  S.run = published && published.run ? await getJSON('data/run.json') : null;   // asked for only when it is on file
+  render();
+  $('rejudge').addEventListener('click', rejudge);
+  $('hear').addEventListener('click', hearThem);
+  $('caseTwo').addEventListener('click', pick('two'));
+  $('caseKin').addEventListener('click', pick('kin'));
+  $('caseSplit').addEventListener('click', pick('split'));
+  $('caseOne').addEventListener('click', pick('one'));
+  S.crystal = CRYSTAL.mount($('crystal'), { energy: 0.9 });
+  if (S.crystal) { render(); S.crystal.onHover((i) => { const v = S.verdicts[i]; if (v) $('facet').innerHTML = `<b>${v.id} ${esc(v.name)}</b> · ${v.pass === true ? 'pass' : v.pass === false ? 'FAIL, kept' : 'sealing now'} · ${esc(v.result)}`; }); HOUSE.bindScroll(S.crystal, 0.9); }
+  HOUSE.reveal(document); HOUSE.light(document);
+})();
+window.__build = { ready, S, render, rejudge, hearThem, pick };
+</script>
+</body>
+</html>
