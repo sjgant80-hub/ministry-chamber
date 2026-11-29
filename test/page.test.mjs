@@ -58,6 +58,17 @@ test('the README states the gate record\'s own numbers, and says nothing is meas
   if (published.run !== true) { assert.ok(readme.includes('nothing is measured yet')); assert.ok(html.includes('The five tests on real AI models have not been run.')); assert.equal(existsSync(new URL('data/run.json', root)), false, 'a sitting on file that is not published'); }
 });
 
+test('once a sitting is published, nothing says it has not been run, and the page says what the numbers mean, from the run', async () => {
+  const published = JSON.parse(read('data/published.json')), readme = read('README.md');
+  if (published.run !== true) return;
+  const C = (await import('../src/claims.mjs')).default, m = C.measure(JSON.parse(read('data/run.json')));
+  const visible = html.slice(html.indexOf('<body>'), html.indexOf('<script type="module">'));   // what a reader sees, not the script's own fallback text
+  for (const stale of ['have not been run', 'It is not proved yet', 'When the five tests have been run', 'No AI model has been asked yet', 'nothing to read here']) assert.ok(!visible.includes(stale), `the page still says "${stale}"`);
+  assert.ok(!readme.includes('nothing is measured yet') && !readme.includes('Not measured yet'), 'the README still says nothing is measured');
+  assert.ok(visible.includes(`on the ${m.bonded} questions the chamber answered, ${m.best} alone was right ${m.bestRightBonded} times and the chamber ${m.bondedRight} times`));
+  assert.ok(visible.includes(m.bondedRight > m.bestRightBonded ? 'knew more than the best single model' : 'did not know more than the best single model'), 'the reading must follow the numbers');
+});
+
 test('the cases the page offers behave as their buttons say', async () => {
   const { hear } = await import('../src/chamber.mjs'), app = read('page/app.js');
   const CASES = Function(`return ${app.match(/^const CASES = (.*);$/m)[1]};`)(), BENCH = Function(`return ${app.match(/^const BENCH = (.*);$/m)[1]};`)();

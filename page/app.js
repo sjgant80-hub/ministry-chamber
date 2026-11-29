@@ -6,8 +6,23 @@ const getJSON = async (p) => { try { const r = await fetch(p); return r.ok ? awa
 const SEALING = '<span class="tag gd">sealing now</span>';
 const S = { run: null, verdicts: [], crystal: null };
 
+// the four lines that say what the sitting showed, written from the run by the claims kernel's own count
+function lines() {
+  if (!S.run) return ['That is the rule. It is not proved yet. The five tests were written down before any AI model was asked a question. You can try the rule below.',
+    'Nothing yet. The rule is built and tested. The five tests on real AI models have not been run. A test that fails will stay here, in red.',
+    'When the first sitting is on file, this line says what its numbers mean.', 'Until then, there is nothing to read here.'];
+  const m = CLAIMS.measure(S.run), pass = S.verdicts.filter((v) => v.pass === true).length, fail = S.verdicts.filter((v) => v.pass === false).map((v) => v.id);
+  const kept = fail.length ? ` ${fail.join(' and ')} failed, and ${fail.length === 1 ? 'it stays' : 'they stay'} here, in red.` : '';
+  const up = m.bondedRight > m.bestRightBonded, more = up
+    ? ['So the chamber knew more than the best single model on those questions.', `It also held back on ${m.open} questions, and on those ${m.best} was right ${m.bestRightOpen} times.`]
+    : ['So the chamber did not know more than the best single model.', `What it adds is that it knows when to stay quiet. It held back on ${m.open} questions, and on those ${m.best} was right just ${m.bestRightOpen} times.`];
+  return [`That is the rule. It has had its first sitting: ${m.minds.length} AI models answered ${m.n} questions apart, and ${pass} of its five tests passed. You can try the rule below.`,
+    `${pass} of its five tests passed on ${m.minds.length} real AI models.${kept} The result below says what the numbers mean.`,
+    `What the numbers mean: on the ${m.bonded} questions the chamber answered, ${m.best} alone was right ${m.bestRightBonded} times and the chamber ${m.bondedRight} times. ${more[0]}`, more[1]];
+}
 function render() {
   S.verdicts = CLAIMS.verdicts(S.run);
+  [$('subLine').textContent, $('provedLine').textContent, $('readLine').textContent, $('readMore').textContent] = lines();
   const rc = CLAIMS.receipts(S.run);
   $('receipts').innerHTML = rc.length ? rc.map((r) => `<div class="stat reveal"><div class="n"><span class="was">${esc(r.was)}</span><span class="arrow">→</span><span class="now">${esc(r.now)}</span></div><div class="lab">${esc(r.label)}</div><a class="src" href="data/run.json">receipt: the recorded sitting ↗</a></div>`).join('') : `<div class="stat reveal"><div class="n"><span class="wait">—</span></div><div class="lab">The first sitting. No AI model has been asked yet. ${SEALING}</div></div>`;
   $('claimStack').innerHTML = S.verdicts.map((v) => `<div class="srow ${v.pass === false ? 'red' : v.pass === null ? 'gold' : ''}"><div class="d">${v.id}</div><div class="nm"><b>${esc(v.name)}</b><span>${esc(v.result)}</span>${v.pass === true ? '<span class="tag cy">pass</span>' : v.pass === false ? '<span class="tag rd">fail · kept</span>' : SEALING}</div></div>`).join('');

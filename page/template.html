@@ -18,7 +18,7 @@
   <div class="wrap">
     <p class="eyebrow">AI Native Solutions · The Ministry of Minds · The Chamber</p>
     <h1>Ask many minds. Keep only what <em>two houses</em> agree on.</h1>
-    <p class="sub">That is the rule. It is not proved yet. The five tests were written down before any AI model was asked a question. You can try the rule below.</p>
+    <p class="sub" id="subLine">That is the rule. It is not proved yet. The five tests were written down before any AI model was asked a question. You can try the rule below.</p>
     <div class="cta"><a class="btn primary" href="#glass">Try the chamber →</a><a class="btn ghost" href="#claims">See the five tests</a></div>
   </div>
   <p class="facet" id="facet" aria-live="polite">Sealing now.</p>
@@ -30,7 +30,7 @@
     <h2 class="claim reveal">One AI can be sure and wrong. <b>Two that never met are harder to fool.</b></h2>
     <div class="acts">
       <div class="act reveal"><div class="n">WHAT IT IS</div><p>A way to ask several AI models the same question. Each one answers alone. None sees what the others say. An answer is kept only when two models that were built apart both give it.</p></div>
-      <div class="act reveal"><div class="n">WHAT IS PROVED</div><p>Nothing yet. The rule is built and tested. The five tests on real AI models have not been run. A test that fails will stay here, in red.</p></div>
+      <div class="act reveal"><div class="n">WHAT IS PROVED</div><p id="provedLine">Nothing yet. The rule is built and tested. The five tests on real AI models have not been run. A test that fails will stay here, in red.</p></div>
       <div class="act reveal"><div class="n">START HERE</div><p>Try the chamber below. Type what each witness says, and see what is kept and what is let go. Then read the five tests.</p></div>
     </div>
   </div>
@@ -41,6 +41,8 @@
     <p class="kline reveal">The result</p>
     <h2 class="claim reveal">What was measured. <b>Every number worked out again here.</b></h2>
     <div class="stats" id="receipts">Sealing now.</div>
+    <p class="reveal" id="readLine">When the first sitting is on file, this line says what its numbers mean.</p>
+    <p class="reveal" id="readMore">Until then, there is nothing to read here.</p>
   </div>
 </section>
 
@@ -76,7 +78,7 @@
       <div class="row" style="margin-top:14px"><label for="w1">Mind 1 · house A<input id="w1" value="Paris" autocomplete="off"></label><label for="w2">Mind 2 · house A<input id="w2" value="Paris" autocomplete="off"></label><label for="w3">Mind 3 · house B<input id="w3" value="Paris, France" autocomplete="off"></label><label for="w4">Mind 4 · house C<input id="w4" value="Lyon" autocomplete="off"></label></div>
       <div class="row" style="margin-top:14px"><button id="hear" class="btn primary" type="button">Hear them</button></div>
       <p class="out" id="hearOut" aria-live="polite">Press the button.</p></div>
-    <div class="glass reveal" style="text-align:left"><h3>Judge the sitting in this tab</h3><p class="hint">When the five tests have been run, your browser reads every raw answer and rules on each test with the same code we use.</p><div class="row"><button id="rejudge" class="btn primary" type="button">Judge it again</button></div><p class="out" id="rejudgeOut" aria-live="polite">Press the button.</p></div>
+    <div class="glass reveal" style="text-align:left"><h3>Judge the sitting in this tab</h3><p class="hint">Your browser reads every raw answer of the sitting and rules on each test with the same code we use.</p><div class="row"><button id="rejudge" class="btn primary" type="button">Judge it again</button></div><p class="out" id="rejudgeOut" aria-live="polite">Press the button.</p></div>
     <details class="honest reveal"><summary>What this does and does not claim</summary><div class="in">
       <p><b>Nothing is claimed early.</b> A test with no sitting behind it says “sealing now”. A failed test stays on this page, in red.</p>
       <p><b>Agreement is not truth.</b> Two houses can share a mistake, most of all when they learned from the same books. Test H1 measures how often that happens.</p>

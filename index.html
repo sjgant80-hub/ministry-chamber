@@ -173,10 +173,10 @@ footer{border-top:1px solid var(--line2);padding-block:46px;position:relative;z-
   <div class="wrap">
     <p class="eyebrow">AI Native Solutions · The Ministry of Minds · The Chamber</p>
     <h1>Ask many minds. Keep only what <em>two houses</em> agree on.</h1>
-    <p class="sub">That is the rule. It is not proved yet. The five tests were written down before any AI model was asked a question. You can try the rule below.</p>
+    <p class="sub" id="subLine">That is the rule. It has had its first sitting: 5 AI models answered 600 questions apart, and 4 of its five tests passed. You can try the rule below.</p>
     <div class="cta"><a class="btn primary" href="#glass">Try the chamber →</a><a class="btn ghost" href="#claims">See the five tests</a></div>
   </div>
-  <p class="facet" id="facet" aria-live="polite">Sealing now · the gold faces are its five tests</p>
+  <p class="facet" id="facet" aria-live="polite">4 tests passed · 1 failed and kept · 0 not ruled on · point at a face</p>
 </header>
 
 <section class="pad" id="plain">
@@ -185,7 +185,7 @@ footer{border-top:1px solid var(--line2);padding-block:46px;position:relative;z-
     <h2 class="claim reveal">One AI can be sure and wrong. <b>Two that never met are harder to fool.</b></h2>
     <div class="acts">
       <div class="act reveal"><div class="n">WHAT IT IS</div><p>A way to ask several AI models the same question. Each one answers alone. None sees what the others say. An answer is kept only when two models that were built apart both give it.</p></div>
-      <div class="act reveal"><div class="n">WHAT IS PROVED</div><p>Nothing yet. The rule is built and tested. The five tests on real AI models have not been run. A test that fails will stay here, in red.</p></div>
+      <div class="act reveal"><div class="n">WHAT IS PROVED</div><p id="provedLine">4 of its five tests passed on 5 real AI models. H4 failed, and it stays here, in red. The result below says what the numbers mean.</p></div>
       <div class="act reveal"><div class="n">START HERE</div><p>Try the chamber below. Type what each witness says, and see what is kept and what is let go. Then read the five tests.</p></div>
     </div>
   </div>
@@ -195,7 +195,9 @@ footer{border-top:1px solid var(--line2);padding-block:46px;position:relative;z-
   <div class="wrap">
     <p class="kline reveal">The result</p>
     <h2 class="claim reveal">What was measured. <b>Every number worked out again here.</b></h2>
-    <div class="stats" id="receipts"><div class="stat reveal"><div class="n"><span class="wait">—</span></div><div class="lab">The first sitting. No AI model has been asked yet. <span class="tag gd">sealing now</span></div></div></div>
+    <div class="stats" id="receipts"><div class="stat reveal"><div class="n"><span class="was">61.2%</span><span class="arrow">→</span><span class="now">75.6%</span></div><div class="lab">right, of the answers given: the best single mind (600 answers), then the chamber (410)</div><a class="src" href="data/run.json">receipt: the recorded sitting ↗</a></div><div class="stat reveal"><div class="n"><span class="was">233</span><span class="arrow">→</span><span class="now">100</span></div><div class="lab">wrong answers given in 600 questions: the best single mind, then the chamber</div><a class="src" href="data/run.json">receipt: the recorded sitting ↗</a></div><div class="stat reveal"><div class="n"><span class="was">600</span><span class="arrow">→</span><span class="now">190</span></div><div class="lab">questions asked, then how many the chamber flagged and would not answer</div><a class="src" href="data/run.json">receipt: the recorded sitting ↗</a></div></div>
+    <p class="reveal" id="readLine">What the numbers mean: on the 410 questions the chamber answered, qwen2.5-14b alone was right 313 times and the chamber 310 times. So the chamber did not know more than the best single model.</p>
+    <p class="reveal" id="readMore">What it adds is that it knows when to stay quiet. It held back on 190 questions, and on those qwen2.5-14b was right just 54 times.</p>
   </div>
 </section>
 
@@ -203,7 +205,7 @@ footer{border-top:1px solid var(--line2);padding-block:46px;position:relative;z-
   <div class="wrap">
     <p class="kline reveal">The five tests, written down first</p>
     <h2 class="claim reveal">The pass marks were fixed <b>before any AI was asked.</b></h2>
-    <div class="stack reveal" id="claimStack"><div class="srow gold"><div class="d">H1</div><div class="nm"><b>Agreement earns trust</b><span>the sitting has not been made</span><span class="tag gd">sealing now</span></div></div><div class="srow gold"><div class="d">H2</div><div class="nm"><b>The flag marks the doubt</b><span>the sitting has not been made</span><span class="tag gd">sealing now</span></div></div><div class="srow gold"><div class="d">H3</div><div class="nm"><b>Fewer wrong answers given</b><span>the sitting has not been made</span><span class="tag gd">sealing now</span></div></div><div class="srow gold"><div class="d">H4</div><div class="nm"><b>It reaches what one mind cannot</b><span>the sitting has not been made</span><span class="tag gd">sealing now</span></div></div><div class="srow gold"><div class="d">H5</div><div class="nm"><b>Kin count once</b><span>the sitting has not been made</span><span class="tag gd">sealing now</span></div></div></div>
+    <div class="stack reveal" id="claimStack"><div class="srow "><div class="d">H1</div><div class="nm"><b>Agreement earns trust</b><span>answers two houses agreed on were right 310 times of 410 (75.6%); the best single mind, qwen2.5-14b, was right 367 times of the 600 it answered (61.2%)</span><span class="tag cy">pass</span></div></div><div class="srow "><div class="d">H2</div><div class="nm"><b>The flag marks the doubt</b><span>the best single mind, qwen2.5-14b, was right on 313 of the 410 questions the chamber bonded (76.3%), and on 54 of the 190 it flagged (28.4%)</span><span class="tag cy">pass</span></div></div><div class="srow "><div class="d">H3</div><div class="nm"><b>Fewer wrong answers given</b><span>in 600 questions the chamber gave 100 wrong answers; the best single mind, qwen2.5-14b, gave 233</span><span class="tag cy">pass</span></div></div><div class="srow red"><div class="d">H4</div><div class="nm"><b>It reaches what one mind cannot</b><span>with qwen2.5-14b as the fallback when nothing bonds: 9 questions it missed were answered right, and 12 it had right were turned wrong, of 600</span><span class="tag rd">fail · kept</span></div></div><div class="srow "><div class="d">H5</div><div class="nm"><b>Kin count once</b><span>answers agreed only inside one house were right 16 times of 174 (9.2%); answers two houses agreed on, 310 of 410 (75.6%)</span><span class="tag cy">pass</span></div></div></div>
     <details class="honest reveal"><summary>Each test and its pass mark, word for word</summary><div class="in" id="bars"><p><b>H1 · Agreement earns trust.</b> Answers that two houses gave apart are right at least 5 points more often than the answers of the best single mind.</p><p><b>H2 · The flag marks the doubt.</b> The best single mind is right at least 20 points less often on the questions the chamber did not bond than on the ones it bonded.</p><p><b>H3 · Fewer wrong answers given.</b> The chamber gives fewer than half as many wrong answers as the best single mind.</p><p><b>H4 · It reaches what one mind cannot.</b> With the best single mind as the fallback when nothing bonds, the bench is right on at least 1 point more of all questions than that mind alone.</p><p><b>H5 · Kin count once.</b> Answers agreed only by minds of one house are right at least 10 points less often than answers two houses agreed on.</p><p>Written down in <a href="CLAIMS.md">CLAIMS.md</a> before any AI model was asked.</p></div></details>
   </div>
 </section>
@@ -231,7 +233,7 @@ footer{border-top:1px solid var(--line2);padding-block:46px;position:relative;z-
       <div class="row" style="margin-top:14px"><label for="w1">Mind 1 · house A<input id="w1" value="Paris" autocomplete="off"></label><label for="w2">Mind 2 · house A<input id="w2" value="Paris" autocomplete="off"></label><label for="w3">Mind 3 · house B<input id="w3" value="Paris, France" autocomplete="off"></label><label for="w4">Mind 4 · house C<input id="w4" value="Lyon" autocomplete="off"></label></div>
       <div class="row" style="margin-top:14px"><button id="hear" class="btn primary" type="button">Hear them</button></div>
       <p class="out" id="hearOut" aria-live="polite">Press the button.</p></div>
-    <div class="glass reveal" style="text-align:left"><h3>Judge the sitting in this tab</h3><p class="hint">When the five tests have been run, your browser reads every raw answer and rules on each test with the same code we use.</p><div class="row"><button id="rejudge" class="btn primary" type="button">Judge it again</button></div><p class="out" id="rejudgeOut" aria-live="polite">Press the button.</p></div>
+    <div class="glass reveal" style="text-align:left"><h3>Judge the sitting in this tab</h3><p class="hint">Your browser reads every raw answer of the sitting and rules on each test with the same code we use.</p><div class="row"><button id="rejudge" class="btn primary" type="button">Judge it again</button></div><p class="out" id="rejudgeOut" aria-live="polite">Press the button.</p></div>
     <details class="honest reveal"><summary>What this does and does not claim</summary><div class="in">
       <p><b>Nothing is claimed early.</b> A test with no sitting behind it says “sealing now”. A failed test stays on this page, in red.</p>
       <p><b>Agreement is not truth.</b> Two houses can share a mistake, most of all when they learned from the same books. Test H1 measures how often that happens.</p>
@@ -785,8 +787,23 @@ const getJSON = async (p) => { try { const r = await fetch(p); return r.ok ? awa
 const SEALING = '<span class="tag gd">sealing now</span>';
 const S = { run: null, verdicts: [], crystal: null };
 
+// the four lines that say what the sitting showed, written from the run by the claims kernel's own count
+function lines() {
+  if (!S.run) return ['That is the rule. It is not proved yet. The five tests were written down before any AI model was asked a question. You can try the rule below.',
+    'Nothing yet. The rule is built and tested. The five tests on real AI models have not been run. A test that fails will stay here, in red.',
+    'When the first sitting is on file, this line says what its numbers mean.', 'Until then, there is nothing to read here.'];
+  const m = CLAIMS.measure(S.run), pass = S.verdicts.filter((v) => v.pass === true).length, fail = S.verdicts.filter((v) => v.pass === false).map((v) => v.id);
+  const kept = fail.length ? ` ${fail.join(' and ')} failed, and ${fail.length === 1 ? 'it stays' : 'they stay'} here, in red.` : '';
+  const up = m.bondedRight > m.bestRightBonded, more = up
+    ? ['So the chamber knew more than the best single model on those questions.', `It also held back on ${m.open} questions, and on those ${m.best} was right ${m.bestRightOpen} times.`]
+    : ['So the chamber did not know more than the best single model.', `What it adds is that it knows when to stay quiet. It held back on ${m.open} questions, and on those ${m.best} was right just ${m.bestRightOpen} times.`];
+  return [`That is the rule. It has had its first sitting: ${m.minds.length} AI models answered ${m.n} questions apart, and ${pass} of its five tests passed. You can try the rule below.`,
+    `${pass} of its five tests passed on ${m.minds.length} real AI models.${kept} The result below says what the numbers mean.`,
+    `What the numbers mean: on the ${m.bonded} questions the chamber answered, ${m.best} alone was right ${m.bestRightBonded} times and the chamber ${m.bondedRight} times. ${more[0]}`, more[1]];
+}
 function render() {
   S.verdicts = CLAIMS.verdicts(S.run);
+  [$('subLine').textContent, $('provedLine').textContent, $('readLine').textContent, $('readMore').textContent] = lines();
   const rc = CLAIMS.receipts(S.run);
   $('receipts').innerHTML = rc.length ? rc.map((r) => `<div class="stat reveal"><div class="n"><span class="was">${esc(r.was)}</span><span class="arrow">→</span><span class="now">${esc(r.now)}</span></div><div class="lab">${esc(r.label)}</div><a class="src" href="data/run.json">receipt: the recorded sitting ↗</a></div>`).join('') : `<div class="stat reveal"><div class="n"><span class="wait">—</span></div><div class="lab">The first sitting. No AI model has been asked yet. ${SEALING}</div></div>`;
   $('claimStack').innerHTML = S.verdicts.map((v) => `<div class="srow ${v.pass === false ? 'red' : v.pass === null ? 'gold' : ''}"><div class="d">${v.id}</div><div class="nm"><b>${esc(v.name)}</b><span>${esc(v.result)}</span>${v.pass === true ? '<span class="tag cy">pass</span>' : v.pass === false ? '<span class="tag rd">fail · kept</span>' : SEALING}</div></div>`).join('');
